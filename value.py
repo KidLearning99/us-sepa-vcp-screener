@@ -51,15 +51,36 @@ def _f(v):
 
 # ── FRED ──────────────────────────────────────────────────────────────────────
 _FRED_CACHE = {}
+_SNAPSHOT = None
+SNAPSHOT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "macro.json")
 
-def fred(series_id, tries=3):
-    """A FRED series as a float pandas Series indexed by date. Raises on failure."""
+
+def _snapshot():
+    global _SNAPSHOT
+    if _SNAPSHOT is None:
+        try:
+            import json
+            with open(SNAPSHOT_FILE, encoding="utf-8") as fh:
+                _SNAPSHOT = json.load(fh)
+        except Exception as e:
+            print(f"value: no macro snapshot ({e})")
+            _SNAPSHOT = {}
+    return _SNAPSHOT
+
+
+def fred(series_id, live=True):
+    """
+    A FRED series as a float Series indexed by date. FRED often refuses or
+    times out on cloud runners, so: one quick live try, then the committed
+    snapshot in data/macro.json (refresh it with `python value.py refresh`).
+    The series gets .attrs["src"] = "live" or "snapshot <date>".
+    """
     if series_id in _FRED_CACHE:
         return _FRED_CACHE[series_id]
-    last = None
-    for i in range(tries):
+    s = None
+    if live and not os.environ.get("FRED_OFFLINE"):
         try:
-            r = requests.get(FRED + series_id, timeout=20,
+            r = requests.get(FRED + series_id, timeout=10,
                              headers={"User-Agent": "Mozilla/5.0 (screener; value.py)"})
             r.raise_for_status()
             if r.text.lstrip().startswith("<"):
@@ -68,14 +89,72 @@ def fred(series_id, tries=3):
             s = pd.to_numeric(df.iloc[:, 1], errors="coerce")
             s.index = pd.to_datetime(df.iloc[:, 0])
             s = s.dropna()
-            if s.empty:
-                raise ValueError("empty series")
-            _FRED_CACHE[series_id] = s
-            return s
+            s.attrs["src"] = "live"
         except Exception as e:
-            last = e
-            time.sleep(3 * (i + 1))
-    raise RuntimeError(f"FRED {series_id}: {last}")
+            print(f"value: FRED {series_id} live fetch failed ({type(e).__name__}), using snapshot")
+            s = None
+    if s is None or s.empty:
+        snap = _snapshot().get("series", {}).get(series_id)
+        if not snap:
+            raise RuntimeError(f"FRED {series_id}: no live data and no snapshot")
+        s = pd.Series([v for _, v in snap], index=pd.to_datetime([d for d, _ in snap]), dtype=float)
+        s.attrs["src"] = f"snapshot {_snapshot().get('saved', '')}"
+    _FRED_CACHE[series_id] = s
+    return s
+
+
+SNAPSHOT_SERIES = {   # series id -> how many latest observations to keep (None = all)
+    "DAAA": 30, "DGS10": 30, "IRLTLT01AUM156N": 24, "INDIRLTLT01STM": 24,
+    "NCBEILQ027S": None, "GDP": None, "NGDPSAXDCAUQ": 8, "NGDPNSAXDCINQ": 8,
+    "DDDM01AUA156NWDB": None, "DDDM01INA156NWDB": None,
+}
+
+
+def refresh_snapshot(path=SNAPSHOT_FILE):
+    """Download every series live and rewrite data/macro.json. Keeps old data for any that fail."""
+    import json
+    old = _snapshot().get("series", {})
+    out = {}
+    for sid, keep in SNAPSHOT_SERIES.items():
+        try:
+            _FRED_CACHE.pop(sid, None)
+            s = fred(sid)
+            if s.attrs.get("src") != "live":
+                raise RuntimeError("live fetch failed")
+            s = s if keep is None else s.iloc[-keep:]
+            out[sid] = [[str(d.date()), round(float(v), 4)] for d, v in s.items()]
+            print(f"  {sid}: {len(out[sid])} obs to {out[sid][-1][0]}")
+        except Exception as e:
+            print(f"  {sid}: kept old snapshot ({e})")
+            if sid in old:
+                out[sid] = old[sid]
+        time.sleep(2)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"saved": str(date.today()), "source": "FRED, Federal Reserve Bank of St. Louis",
+                   "series": out}, fh, separators=(",", ":"))
+    print(f"wrote {path}")
+
+
+def _src(*series):
+    """'' when all live, else ' (FRED snapshot <date>)'."""
+    snaps = [x.attrs.get("src") for x in series if x.attrs.get("src", "live") != "live"]
+    return f" (FRED {snaps[0]})" if snaps else ""
+
+
+def us_10y_live():
+    """Today's US 10-year Treasury yield (%) from Yahoo (^TNX), or None."""
+    try:
+        import yfinance as yf
+        h = yf.download("^TNX", period="10d", progress=False, auto_adjust=False)
+        c = h["Close"]
+        if hasattr(c, "columns"):
+            c = c.iloc[:, 0]
+        v = _f(c.dropna().iloc[-1])
+        return (v, str(c.dropna().index[-1].date())) if v and 0.5 < v < 20 else None
+    except Exception as e:
+        print(f"value: ^TNX unavailable ({e})")
+        return None
 
 
 # ── AAA bond yield (Y in the Graham formula) ──────────────────────────────────
@@ -91,18 +170,24 @@ def aaa_yield(market):
     if ov:
         return {"y": round(ov, 2), "label": "set by GRAHAM_AAA_YIELD", "asOf": None}
     try:
-        daaa = fred("DAAA")
-        if market == "US":
-            return {"y": round(float(daaa.iloc[-1]), 2), "asOf": str(daaa.index[-1].date()),
-                    "label": "Moody's Aaa corporate bond yield"}
-        sid, name = LOCAL_10Y[market]
-        loc = fred(sid)
-        ust = fred("DGS10")
+        daaa, ust = fred("DAAA"), fred("DGS10")
         spread = float(daaa.iloc[-1]) - float(ust.reindex(daaa.index).ffill().iloc[-1])
         spread = max(0.0, min(spread, 2.5))
+        if market == "US":
+            if daaa.attrs.get("src") == "live":
+                return {"y": round(float(daaa.iloc[-1]), 2), "asOf": str(daaa.index[-1].date()),
+                        "label": "Moody's Aaa corporate bond yield"}
+            tnx = us_10y_live()
+            if tnx:     # today's Treasury yield + the Aaa spread from the snapshot
+                return {"y": round(tnx[0] + spread, 2), "asOf": tnx[1],
+                        "label": f"US 10-year Treasury {tnx[0]:.2f}% + Moody's Aaa spread {spread:.2f}%{_src(daaa)}"}
+            return {"y": round(float(daaa.iloc[-1]), 2), "asOf": str(daaa.index[-1].date()),
+                    "label": f"Moody's Aaa corporate bond yield{_src(daaa)}"}
+        sid, name = LOCAL_10Y[market]
+        loc = fred(sid)
         y = float(loc.iloc[-1]) + spread
         return {"y": round(y, 2), "asOf": str(loc.index[-1].date()),
-                "label": f"{name} {loc.iloc[-1]:.2f}% + US Aaa spread {spread:.2f}%"}
+                "label": f"{name} {loc.iloc[-1]:.2f}% ({loc.index[-1]:%b %Y}) + US Aaa spread {spread:.2f}%{_src(loc, daaa)}"}
     except Exception as e:
         print(f"value.aaa_yield({market}) unavailable: {e}")
         return {"y": None, "label": "bond yield unavailable"}
@@ -169,6 +254,7 @@ def stock_value(info, income_annual, price, y_info, fx=fx_rate):
     rate = fx(fin, cur) if fin != cur else 1.0
 
     eps_hist = _row(income_annual, "Diluted EPS", "Basic EPS")
+    shares = _f(info.get("sharesOutstanding")) or _f(info.get("impliedSharesOutstanding"))
     ni_hist = _row(income_annual, "Net Income", "Net Income Common Stockholders")
     ebit_hist = _row(income_annual, "EBIT", "Operating Income")
     int_hist = _row(income_annual, "Interest Expense", "Interest Expense Non Operating")
@@ -188,6 +274,8 @@ def stock_value(info, income_annual, price, y_info, fx=fx_rate):
         # converted at today's rate; if neither is close (ADRs, where one
         # share is several ordinary shares), refuse rather than guess.
         target = eps_hist[-1] * rate if eps_hist else None
+        if target is None and ni_hist and shares:
+            target = ni_hist[-1] / shares * rate     # Yahoo often omits EPS rows: use profit / shares
         if te is not None and target and target > 0 and te > 0:
             cands = [(abs(math.log(te / target)), te), (abs(math.log(te * rate / target)), te * rate)]
             dist, eps = min(cands)
@@ -202,10 +290,11 @@ def stock_value(info, income_annual, price, y_info, fx=fx_rate):
 
     # ---- growth g for the Graham formula
     g = g_src = None
-    if len(eps_hist) >= 3 and eps_hist[0] > 0 and eps_hist[-1] > 0:
-        yrs = len(eps_hist) - 1
-        g = ((eps_hist[-1] / eps_hist[0]) ** (1 / yrs) - 1) * 100
-        g_src = f"{yrs}-year EPS growth rate"
+    hist, what = (eps_hist, "EPS") if len(eps_hist) >= 3 else (ni_hist, "net profit")
+    if len(hist) >= 3 and hist[0] > 0 and hist[-1] > 0:
+        yrs = len(hist) - 1
+        g = ((hist[-1] / hist[0]) ** (1 / yrs) - 1) * 100
+        g_src = f"{yrs}-year {what} growth rate"
     else:
         fe = _f(info.get("forwardEps"))
         if te and te > 0 and fe is not None:
@@ -332,7 +421,7 @@ def buffett_us(bench_close=None):
                 as_of = str(bc.index[-1].date())
                 basis = f"Fed Z.1 at {q_end.date()} rolled forward with the S&P 500"
         return _pack("United States", val, float(hist.mean()), hist,
-                     basis, f"US GDP {gdp.index[-1].year} Q{(gdp.index[-1].month - 1)//3 + 1} (annualised)",
+                     basis + _src(eq, gdp), f"US GDP {gdp.index[-1].year} Q{(gdp.index[-1].month - 1)//3 + 1} (annualised)",
                      as_of, f"{hist.index[0].year}-{hist.index[-1].year} quarterly")
     except Exception as e:
         print(f"value.buffett_us unavailable: {e}")
@@ -358,7 +447,7 @@ def buffett_local(market, total_mcap, basis):
         val = total_mcap / gdp * 100
         q = last4.index[-1]
         return _pack(country, val, float(hist.mean()), hist, basis,
-                     f"{country} GDP, 4 quarters to {q.year} Q{(q.month - 1)//3 + 1}",
+                     f"{country} GDP, 4 quarters to {q.year} Q{(q.month - 1)//3 + 1}{_src(gq)}",
                      str(date.today()), f"World Bank {hist.index[0].year}-{hist.index[-1].year} yearly")
     except Exception as e:
         print(f"value.buffett_local({market}) unavailable: {e}")
@@ -458,3 +547,11 @@ def india_total_cap(min_cap=10_000_000_000):
     except Exception as e:
         print(f"value.india_total_cap unavailable: {e}")
         return 0.0
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["refresh"]:
+        refresh_snapshot()
+    else:
+        print("usage: python value.py refresh   # re-download the FRED snapshot into data/macro.json")
