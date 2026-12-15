@@ -1,4 +1,5 @@
 import yfinance as yf
+import value   # Graham valuation, Buffett checks, Buffett Indicator
 import decision
 import json, os, time, requests, random
 from datetime import date, datetime
@@ -776,6 +777,16 @@ def enrich_stock(r):
         except Exception:
             pass
 
+        # Graham valuation and Buffett quality checks (value.py)
+        try:
+            try:
+                _inc = t.income_stmt   # annual: EPS history, net income, EBIT, interest
+            except Exception:
+                _inc = None
+            r["value"] = value.stock_value(inf2, _inc, r.get("price"), VALUE_Y)
+        except Exception as _ve:
+            print(f"  value {ticker}: {type(_ve).__name__}: {_ve}")
+
         # Calendar (inline)
         try:
             today = today_ny()
@@ -902,6 +913,9 @@ def fetch_all():
             candidates.append(r)
     print(f"Passed SEPA filters: {len(candidates)} stocks — now enriching with metadata...")
 
+    global VALUE_Y
+    VALUE_Y = value.aaa_yield("US")
+    print(f"Graham bond yield: {VALUE_Y}")
     # Step 3: enrich passing stocks with t.info (parallel, but only ~candidates)
     results = []
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -932,7 +946,7 @@ def fetch_all():
             r["decision"] = None
     bt = decision.backtest(hist_map, SPY_CLOSE, min_adv=MIN_ADV)
     print(f"Backtest of the BUY rule: {bt}")
-    META = {"market": market, "backtest": bt}
+    META = {"market": market, "backtest": bt, "valueY": VALUE_Y, "buffett": value.buffett_us(SPY_CLOSE)}
     from collections import Counter
     print("Decisions:", dict(Counter((r.get("decision") or {}).get("action") for r in results)))
 
@@ -940,6 +954,7 @@ def fetch_all():
     return results
 
 META = {}
+VALUE_Y = {}
 
 # Deployment is handled by GitHub Pages via the workflow — no publish function needed.
 

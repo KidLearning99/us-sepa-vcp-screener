@@ -18,6 +18,9 @@ BENCH_NAME = "S&amp;P 500"
 STAGE_LBL = {1: "S1 Neglect", 2: "S2 Advancing", 3: "S3 Topping", 4: "S4 Declining"}
 
 
+import value   # Graham / Buffett (value.py)
+
+
 def build(data, source="Yahoo Finance (live)", min_cap=5_000_000_000, meta=None):
     MELBOURNE = ZoneInfo("Australia/Melbourne")
     NEW_YORK  = ZoneInfo("America/New_York")
@@ -99,6 +102,7 @@ def build(data, source="Yahoo Finance (live)", min_cap=5_000_000_000, meta=None)
                        + (f'<br>Decision engine: <b style="color:#00d084">{n_buy} BUY</b> &middot; <b style="color:#3b82f6">{n_alert} SET ALERT</b> &middot; <b style="color:#ff4757">{n_sell} SELL</b>. '
                           f'Backtest of the BUY rule over the past year: {bt.get("n",0)} trades, {bt.get("winRate","-")}% hit +{bt.get("target",20)}% before the stop, average {bt.get("avgRet",0):+.1f}% per trade.' if bt.get("n") else '')
                        + '</div>')
+    market_html += value.banner_html(meta)
     _rank = {"BUY": 0, "ALERT": 1}
     dec_top = sorted([r for r in data if act(r) in _rank and _tradeable(r)],
                      key=lambda x: (_rank[act(x)], -x["sepaScore"], -x["vcpScore"], -(x.get("volRatio") or 0)))
@@ -425,6 +429,8 @@ footer{background:#040710;border-top:1px solid var(--border);padding:18px 24px;t
   <button class="fbtn" onclick="setF('d:ALERT',this)" style="border-color:#3b82f666;color:#3b82f6">&#x1F514; Set alert ({n_alert})</button>
   <button class="fbtn" onclick="setF('d:SELL',this)" style="border-color:#ff475766;color:#ff4757">&#x26D4; Sell signal ({n_sell})</button>
   <button class="fbtn" onclick="setF('ipo',this)" title="Listed less than 200 sessions ago">&#x1F195; Recent IPOs ({len(ipos)})</button>
+  <button class="fbtn" onclick="setF('gv',this)" title="Price at or below its Graham formula value">&#x1F48E; Below Graham value ({n_gv})</button>
+  <button class="fbtn" onclick="setF('bq',this)" title="Passes 80%+ of the Buffett quality checks">&#x1F3F0; Buffett quality ({n_bq})</button>
   <div class="tsep"></div>
   <button class="fbtn s2" id="tb-s2" onclick="setStageFilter(2,this)">S2 Advancing ({len(stage2)})</button>
   <button class="fbtn s1" id="tb-s1" onclick="setStageFilter(1,this)">S1 Neglect ({len(stage1)})</button>
@@ -438,6 +444,8 @@ footer{background:#040710;border-top:1px solid var(--border);padding:18px 24px;t
     <option value="vol">&#x2193; Volume Ratio</option>
     <option value="pvr">&#x2193; PVR</option>
     <option value="fund">&#x2193; Fund Score</option>
+    <option value="graham">&#x2191; Price / Graham value</option>
+    <option value="buffett">&#x2193; Buffett quality</option>
     <option value="p250">&#x2193; 12M Perf</option>
     <option value="mc">&#x2193; Mkt Cap</option>
     <option value="stage">&#x2191; Stage (1 first)</option>
@@ -1134,6 +1142,56 @@ function ichiHTML(r){
     row('Cloud 26 sessions ahead',x.futBull?'Green (A above B)':'Red (B above A)',x.futBull)+
     '<p style="margin:6px 0 0">'+(x.score===4?'All four Ichimoku signals agree on an uptrend.':x.score===-4?'All four Ichimoku signals agree on a downtrend.':x.pos==='inside'?'Price is inside the cloud - a no-trend zone; wait for it to leave the cloud.':'The signals are partly mixed - '+(x.score>0?'leaning bullish.':'leaning bearish.'))+' The cloud itself acts as support or resistance; a thicker cloud ('+x.thickPct+'% of price here) is harder to break through.</p></div></div>';
 }
+function gTag(r){
+  var g=r.value&&r.value.graham; if(!g||!_num(g.ratio))return '';
+  var q=g.ratio,c=q<=0.67?'#00d084':q<=1?'#8bc34a':q<=1.5?'#ff9f43':'#ff4757';
+  return '<div style="font-size:8.5px;font-weight:700;color:'+c+';margin-top:2px;white-space:nowrap" title="Price as a multiple of its Graham formula value (under 1 = below value)">'+q.toFixed(2)+'x Graham</div>';
+}
+function bqOK(r){var b=r.value&&r.value.buffett;return !!(b&&b.label==='Strong');}
+function gvOK(r){var g=r.value&&r.value.graham;return !!(g&&_num(g.ratio)&&g.ratio<=1);}
+function valueHTML(r){
+  var v=r.value; if(!v)return '';
+  var g=v.graham||{},b=v.buffett||{},G='#00d084',LG='#8bc34a',A='#ff9f43',R='#ff4757',M='#3d5a78';
+  var box='<div class="mv"><div class="abox" style="margin-top:12px;padding:10px;line-height:1.5;font-size:10px;color:var(--muted)">';
+  var hd=function(t,tag){return '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:800;font-size:9.5px;color:var(--text);letter-spacing:.5px">'+t+'</span>'+tag+'</div>';};
+  var px=function(x){return _num(x)?CUR+x.toFixed(Math.abs(x)<0.1?4:Math.abs(x)<1?3:2):'n/a';};
+  var q=g.ratio,vc=M,vt='N/A';
+  if(_num(q)){vc=q<=0.67?G:q<=1?LG:q<=1.5?A:R;vt=q<=0.67?'DEEP VALUE':q<=1?'BELOW VALUE':q<=1.5?'ABOVE VALUE':'EXPENSIVE';}
+  var o=box+hd('GRAHAM VALUE',_tag(vt,vc));
+  if(!_num(g.value)&&!_num(g.number)){
+    o+='<p style="margin:6px 0 0">'+(g.note?g.note:(!_num(g.y)?'The AAA bond yield could not be fetched today':'Not enough data from Yahoo Finance'))+'. Graham values are not shown rather than guessed.</p>';
+  } else {
+    var gap=_num(q)?(q<=1?_tag(Math.round((1-q)*100)+'% BELOW',vc):_tag(Math.round((q-1)*100)+'% ABOVE',vc)):'';
+    o+=_trow('Graham formula value',px(g.value),gap);
+    o+=_trow('Graham Number',px(g.number),_num(g.numRatio)?_tag(g.numRatio<=1?'PRICE BELOW':'PRICE ABOVE',g.numRatio<=1?G:A):'');
+    var pepb=_num(g.pe)&&_num(g.pb)?g.pe*g.pb:null;
+    o+=_trow('P/E '+(_num(g.pe)?g.pe:'-')+' &times; P/B '+(_num(g.pb)?g.pb:'-'),_num(pepb)?pepb.toFixed(1):'n/a',_num(pepb)?_tag(pepb<=22.5?'PASS':'OVER 22.5',pepb<=22.5?G:A):'');
+    o+=_trow('Earnings yield vs AAA bond',(_num(g.earnYield)?g.earnYield.toFixed(1)+'%':'n/a')+' vs '+(_num(g.y)?g.y.toFixed(2)+'%':'n/a'),(_num(g.earnYield)&&_num(g.y))?_tag(g.earnYield>=g.y?'BEATS BONDS':'BELOW BONDS',g.earnYield>=g.y?G:A):'');
+    o+=_trow('EPS / g / Y',px(g.eps)+' / '+(_num(g.g)?g.g.toFixed(1)+'%':'0%')+' / '+(_num(g.y)?g.y.toFixed(2)+'%':'n/a'));
+    o+='<p style="margin:6px 0 0"><b>Graham formula:</b> value = EPS &times; (8.5 + 2g) &times; 4.4 / Y. 8.5 is a fair P/E for a company that is not growing, g is expected yearly EPS growth, and 4.4 / Y lowers the value when bonds pay more than the 4.4% they paid in Graham&#39;s day. '+
+      'Growth used: '+(_num(g.g)?g.g.toFixed(1)+'%':'0%')+(g.gSrc?' from the '+g.gSrc:'')+(_num(g.gRaw)&&g.gRaw!==g.g?' (actual '+g.gRaw.toFixed(1)+'%, kept between 0% and 15% as Graham advised against projecting fast growth)':'')+'. '+
+      'Graham wanted to pay two-thirds of value or less, a 33% margin of safety.</p>'+
+      '<p style="margin:5px 0 0"><b>Graham Number</b> = &radic;(22.5 &times; EPS &times; book value per share): the most a cautious investor should pay, from his limits of P/E 15 and P/B 1.5 (15 &times; 1.5 = 22.5). '+
+      'Fast-growing SEPA leaders usually look expensive on these tests. Use them to see how much growth the price assumes, not as a buy or sell signal.</p>';
+    if(g.note)o+='<p style="margin:5px 0 0;color:'+A+'">'+g.note+'.</p>';
+  }
+  o+='</div></div>';
+  var ch=b.checks||[];
+  if(ch.length){
+    var bc=b.label==='Strong'?G:b.label==='Mixed'?A:b.label==='Weak'?R:M;
+    o+=box+hd('BUFFETT QUALITY CHECK',_tag(b.label?(b.label.toUpperCase()+' '+b.pass+'/'+b.of):'N/A',bc));
+    ch.forEach(function(c){
+      var val=c.v===null||c.v===undefined?'<span style="color:'+M+'">n/a</span>':(['roe','gm','nm'].indexOf(c.k)>=0?c.v+'%':(c.k==='cover'&&_num(c.v)?c.v+'x':c.v));
+      o+=_trow(c.l+' <span style="opacity:.55">'+c.rule+'</span>',val,c.ok===true?_tag('PASS',G):c.ok===false?_tag('FAIL',R):'');
+    });
+    if(_num(b.ownerYield))o+=_trow('Free cash flow yield',b.ownerYield.toFixed(1)+'%',_tag(b.ownerYield>=5?'HIGH':b.ownerYield>=2?'MODERATE':'LOW',b.ownerYield>=5?G:b.ownerYield>=2?LG:A));
+    o+='<p style="margin:6px 0 0">Buffett looks for businesses that earn high returns on shareholders&#39; money without leaning on debt, keep pricing power (high gross margins), turn profit into cash and make money year after year. '+
+      'These seven checks are a common shorthand for that. Strong = 80%+ passed, Mixed = 55-79%, Weak = under 55%. Checks with no data (n/a) are left out of the score; for banks and insurers, debt and gross margin do not apply.'+
+      (b.label?'':' At least four checks need data before a rating is given.')+
+      ' Free cash flow yield is free cash flow divided by market value, close to what Buffett calls owner earnings.</p></div></div>';
+  }
+  return o;
+}
 function fillFund(r){
   var out='<div class="mv">';
   // Key stats
@@ -1146,7 +1204,7 @@ function fillFund(r){
     _kv('Fwd EPS chg',_pc(fwd))+
     '</table>';
   if(r.sector)out+='<div style="font-size:10px;color:#4a6a8a;margin-top:4px">'+r.sector+'</div>';
-  out+='</div><div class="mv">';
+  out+='</div>'+valueHTML(r)+'<div class="mv">';
   // 52-week range
   if(_num(r.lo52)&&_num(r.hi52)&&r.hi52>r.lo52&&_num(r.price)){
     var pos=Math.max(0,Math.min(100,(r.price-r.lo52)/(r.hi52-r.lo52)*100));
@@ -1283,6 +1341,8 @@ function render(){
   var d=D.filter(function(r){
     if(filt.indexOf('d:')===0){if(!r.decision||r.decision.action!==filt.slice(2))return false;}
     else if(filt==='ipo'){if(!r.ipo)return false;}
+    else if(filt==='gv'){if(!gvOK(r))return false;}
+    else if(filt==='bq'){if(!bqOK(r))return false;}
     else if(filt!=='all'&&r.status!==filt)return false;
     if(stageFilt&&r.stage!==stageFilt)return false;
     if(sec&&r.sector!==sec)return false;
@@ -1295,6 +1355,8 @@ function render(){
     if(srt==='vol')  return b.volRatio-a.volRatio;
     if(srt==='pvr')  return b.pvr-a.pvr;
     if(srt==='fund') return(b.fundScore||0)-(a.fundScore||0);
+    if(srt==='graham'){var ga=a.value&&a.value.graham&&_num(a.value.graham.ratio)?a.value.graham.ratio:1e9,gb=b.value&&b.value.graham&&_num(b.value.graham.ratio)?b.value.graham.ratio:1e9;return ga-gb;}
+    if(srt==='buffett'){var sa=a.value&&a.value.buffett&&_num(a.value.buffett.score)?a.value.buffett.score:-1,sb=b.value&&b.value.buffett&&_num(b.value.buffett.score)?b.value.buffett.score:-1;return sb-sa;}
     if(srt==='p250') return b.chg250d-a.chg250d;
     if(srt==='mc')   return b.mktcap-a.mktcap;
     if(srt==='stage')return(a.stage||1)-(b.stage||1);
@@ -1342,7 +1404,7 @@ function row(r,i){
     '<td>'+bdg+'</td>'+
     '<td><div style="display:flex;align-items:center;gap:3px"><div class="pips">'+ps+'</div><span style="font-size:10px;color:var(--muted)">'+sc+'</span></div></td>'+
     '<td><div class="vpips">'+vs+'</div></td>'+
-    '<td><span class="pv">'+CUR+r.price+'</span></td>'+
+    '<td><span class="pv">'+CUR+r.price+'</span>'+gTag(r)+'</td>'+
     '<td><span class="'+cc+'">'+(r.change>0?'+':'')+r.change+'%</span></td>'+
     '<td>'+volCell+'</td>'+
     '<td><span class="'+p2+'">'+r.pvr+'</span></td>'+
@@ -1907,7 +1969,7 @@ render();
     html = html.replace("{len(breakouts)}", str(len(breakouts)))
     html = html.replace("{len(pivots)}", str(len(pivots)))
     html = html.replace("{len(watching)}", str(len(watching)))
-    html = html.replace("{len(ipos)}", str(len(ipos))).replace("{n_buy}", str(n_buy)).replace("{n_alert}", str(n_alert)).replace("{n_sell}", str(n_sell)).replace("{market_html}", market_html)
+    html = html.replace("{len(ipos)}", str(len(ipos))).replace("{n_buy}", str(n_buy)).replace("{n_alert}", str(n_alert)).replace("{n_sell}", str(n_sell)).replace("{market_html}", market_html).replace("{n_gv}", str(sum(1 for r in data if ((r.get("value") or {}).get("graham") or {}).get("ratio") is not None and r["value"]["graham"]["ratio"] <= 1))).replace("{n_bq}", str(sum(1 for r in data if ((r.get("value") or {}).get("buffett") or {}).get("label") == "Strong")))
     html = html.replace("var BENCH=", "var BT=" + json.dumps(bt) + ";var MKT=" + json.dumps(mk) + ";\nvar BENCH=", 1)
     html = html.replace("{len(stage1)}", str(len(stage1)))
     html = html.replace("{len(stage2)}", str(len(stage2)))
