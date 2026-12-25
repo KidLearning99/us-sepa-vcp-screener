@@ -1,45 +1,45 @@
 {
   "about": "Analyst ratings found by web research for stocks that Yahoo Finance does not cover. Maintained by a weekly scheduled task; read by build_dashboard.py. n = number of analysts found (0 = searched, none found). rating: strong_buy | buy | hold | underperform | sell | null. checked = date researched; asOf = date of the newest analyst view found.",
-  "updated": "2026-12-12",
+  "updated": "2026-12-26",
   "stocks": {
     "CHT": {
-      "checked": "2026-12-05",
-      "n": 6,
+      "checked": "2026-12-26",
+      "n": 5,
       "rating": "hold",
       "tMean": null,
       "tLow": null,
       "tHigh": null,
-      "asOf": "2026-09",
-      "note": "Brokers cover the Taiwan listing (2412), where the consensus is Hold from 6 analysts. The average target there is TWD 136.5 (range 118-150), below the TWD 156.5 local price in late October. No current USD target for the ADR was found: Trendlyne shows a single undated $42 target, and Zacks has no target.",
+      "asOf": "2026-12",
+      "note": "Brokers cover the Taiwan listing (2412), not the ADR. TradingView shows a Neutral consensus from 5 analysts over the past 3 months, with an average target of TWD 147 (TWD 135-160, 3 targets). TipRanks lists no human analysts for CHT, only AI-model ratings, which are ignored here.",
       "sources": [
+        {
+          "name": "TradingView (TWSE:2412)",
+          "url": "https://in.tradingview.com/symbols/TWSE-2412/forecast"
+        },
         {
           "name": "StockAnalysis (TPE:2412)",
           "url": "https://stockanalysis.com/quote/tpe/2412/forecast/"
         },
         {
-          "name": "Trendlyne US",
-          "url": "https://us.trendlyne.com/us/equity/consensus-estimates/1403325/CHT/chunghwa-telecom-adr/"
-        },
-        {
-          "name": "TradingView",
-          "url": "https://www.tradingview.com/symbols/CHT/forecast"
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/cht/forecast"
         }
       ]
     },
     "PAG": {
-      "checked": "2026-11-19",
-      "n": 10,
-      "rating": "buy",
-      "tMean": 208.29,
-      "tLow": 190,
-      "tHigh": 238,
-      "asOf": "2026-10",
-      "brokers": "Barclays, JPMorgan, Stephens, Citi, UBS, BofA, Morgan Stanley",
-      "note": "MarketBeat shows a Moderate Buy with an even 5 Buy / 5 Hold split; TipRanks' 3-month view leans Hold. The average target sits slightly below the current price.",
+      "checked": "2026-12-26",
+      "n": 7,
+      "rating": "hold",
+      "tMean": 203.73,
+      "tLow": null,
+      "tHigh": null,
+      "asOf": "2026-11",
+      "brokers": "Citi, Morgan Stanley, Barclays, JPMorgan",
+      "note": "Benzinga tallies 3 Buy and 4 Hold, so Hold is the majority view even though the site labels it Buy; TipRanks also leans Hold. Recent November moves were small target bumps to $212, and the average sits below the price.",
       "sources": [
         {
-          "name": "MarketBeat",
-          "url": "https://www.marketbeat.com/stocks/NYSE/PAG/forecast/"
+          "name": "Benzinga",
+          "url": "https://www.benzinga.com/quote/PAG/price-targets"
         },
         {
           "name": "TipRanks",
@@ -119,7 +119,7 @@
       ]
     },
     "GSAT": {
-      "checked": "2026-12-05",
+      "checked": "2026-12-26",
       "n": 5,
       "rating": "hold",
       "tMean": 78.25,
@@ -127,39 +127,47 @@
       "tHigh": 90,
       "asOf": "2026-08",
       "brokers": "Craig-Hallum, B. Riley, Clear Street, Deutsche Bank, Wells Fargo",
-      "note": "Coverage is thin and dated, and TipRanks has no ratings in the past 3 months. Of the five views since December 2025, 3 are Hold and 2 Buy, so sources disagree: StockAnalysis shows Buy on 3 analysts with a $90 target.",
+      "note": "No new broker views found since August; figures carried from the last TipRanks check (3 Hold, 2 Buy), which could not be reopened this time. StockAnalysis and TradingView only show a single $90 target from 2-3 analysts.",
       "sources": [
-        {
-          "name": "TipRanks",
-          "url": "https://www.tipranks.com/stocks/gsat/forecast"
-        },
         {
           "name": "StockAnalysis",
           "url": "https://stockanalysis.com/stocks/gsat/forecast/"
+        },
+        {
+          "name": "TradingView",
+          "url": "https://in.tradingview.com/symbols/NASDAQ-GSAT/forecast"
+        },
+        {
+          "name": "Benzinga",
+          "url": "https://www.benzinga.com/quote/GSAT/analyst-ratings"
+        },
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/gsat/forecast"
         }
       ]
     },
     "LLYVA": {
-      "checked": "2026-11-19",
+      "checked": "2026-12-26",
       "n": 0,
       "rating": null,
       "tMean": null,
       "tLow": null,
       "tHigh": null,
       "asOf": null,
-      "note": "No current broker coverage found for Liberty Live. The only broker views are Seaport's Buy calls from 2023-2024, which are too old to count; Zacks and Weiss quant ratings are excluded.",
+      "note": "Still no current broker coverage for the Liberty Live tracking stock. The only view found is Seaport Global's 2023 Buy with a $56 target, which is far too old to count.",
       "sources": [
         {
-          "name": "TipRanks",
-          "url": "https://www.tipranks.com/stocks/llyva/forecast"
-        },
-        {
           "name": "StockAnalysis",
-          "url": "https://stockanalysis.com/stocks/llyva/forecast/"
+          "url": "https://stockanalysis.com/stocks/llyva/ratings"
         },
         {
-          "name": "PriceTargets.com",
-          "url": "https://www.pricetargets.com/NASDAQ/LLYVK"
+          "name": "Benzinga",
+          "url": "https://benzinga.com/quote/LLYVA/analyst-ratings"
+        },
+        {
+          "name": "ChartMill (no data)",
+          "url": "https://chartmill.com/stock/quote/LLYVA/analyst-ratings"
         }
       ]
     },
@@ -227,67 +235,72 @@
       ]
     },
     "COKE": {
-      "checked": "2026-11-19",
+      "checked": "2026-12-26",
       "n": 0,
       "rating": null,
       "tMean": null,
       "tLow": null,
       "tHigh": null,
       "asOf": null,
-      "note": "No current sell-side ratings or price targets found for Coca-Cola Consolidated; the only entries on TipRanks are AI-model ratings, which are excluded.",
+      "note": "No current sell-side coverage found. MarketBeat lists no analyst ratings in the last 12 months (only a Weiss quant grade) and Alpha Spread says there are no Wall Street targets. Benzinga's figures date from 2024 and look mismatched, so they are ignored.",
       "sources": [
         {
-          "name": "TipRanks",
-          "url": "https://www.tipranks.com/stocks/coke/forecast"
+          "name": "MarketBeat",
+          "url": "https://www.marketbeat.com/stocks/NASDAQ/COKE/price-target/chart/news/news/"
         },
         {
-          "name": "MarketBeat",
-          "url": "https://www.marketbeat.com/stocks/NASDAQ/COKE/price-target"
+          "name": "Alpha Spread",
+          "url": "https://www.alphaspread.com/security/nasdaq/coke/analyst-estimates"
+        },
+        {
+          "name": "Benzinga",
+          "url": "https://www.benzinga.com/quote/COKE/analyst-ratings"
         }
       ]
     },
     "IBN": {
-      "checked": "2026-11-19",
-      "n": 41,
+      "checked": "2026-12-26",
+      "n": 4,
       "rating": "strong_buy",
-      "tMean": 37.92,
-      "tLow": 34.07,
-      "tHigh": 42.8,
-      "asOf": "2026-10",
-      "note": "Converted from local NSE targets (Trendlyne average Rs1,772; S&P range Rs1,592-2,000, last updated July) at 2 shares per ADR and about 93.47 INR per USD. Almost all of the roughly 41 local analysts rate it Buy or Strong Buy.",
+      "tMean": 37,
+      "tLow": null,
+      "tHigh": null,
+      "asOf": "2026-12",
+      "brokers": "Jefferies, Bank of America, DBS",
+      "note": "Only about four analysts publish USD targets on the ADR; Trendlyne's US page shows a $37 target (early Dec), S&P data on StockAnalysis rates it Strong Buy (3 Strong Buy, 1 Buy), and Jefferies reiterated Buy at $42 in late November. Local NSE coverage (about 40 analysts) is also overwhelmingly Buy.",
       "sources": [
         {
-          "name": "Trendlyne",
-          "url": "https://trendlyne.com/equity/consensus-estimates/584/ICICIBANK/icici-bank-ltd"
-        },
-        {
-          "name": "StockAnalysis (NSE)",
-          "url": "https://stockanalysis.com/quote/nse/ICICIBANK/forecast/"
+          "name": "Trendlyne (US ADR)",
+          "url": "https://us.trendlyne.com/us/equity/consensus-estimates/1403924/IBN/icici-bank-ltd-adr/"
         },
         {
           "name": "TipRanks",
           "url": "https://www.tipranks.com/stocks/ibn/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/ibn/forecast/"
         }
       ]
     },
     "PBA": {
-      "checked": "2026-12-05",
-      "n": 11,
+      "checked": "2026-12-26",
+      "n": 13,
       "rating": "buy",
-      "tMean": 52.21,
-      "tLow": 48.79,
-      "tHigh": 55.76,
-      "asOf": "2026-11",
-      "brokers": "Wells Fargo, Citi, Raymond James, National Bank, RBC, Barclays, TD Cowen, Jefferies, ATB Cormark, CIBC, JPMorgan",
-      "note": "Targets are Canadian-dollar broker targets shown converted to USD by TipRanks (7 Buy, 4 Hold). On the TSX listing MarketScreener shows 19 analysts at Outperform with an average near C$73.",
+      "tMean": 52.48,
+      "tLow": 48.44,
+      "tHigh": 56.16,
+      "asOf": "2026-12",
+      "brokers": "Barclays, UBS, BMO, Wells Fargo, Citi, Raymond James, National Bank, RBC, TD Cowen",
+      "note": "TipRanks shows 7 Buy and 6 Hold. Its targets are Canadian-dollar broker targets converted to USD, and the most recent is Barclays raising to about $54 in December. The stock now trades at roughly the average target.",
       "sources": [
         {
           "name": "TipRanks",
           "url": "https://www.tipranks.com/stocks/PBA/forecast"
         },
         {
-          "name": "MarketScreener",
-          "url": "https://ca.marketscreener.com/quote/stock/PEMBINA-PIPELINE-CORPORAT-1411251/consensus/"
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/pba/forecast/"
         }
       ]
     },
@@ -493,15 +506,15 @@
       ]
     },
     "ADT": {
-      "checked": "2026-11-20",
+      "checked": "2026-12-26",
       "n": 4,
       "rating": "hold",
-      "tMean": 9.0,
-      "tLow": 7,
+      "tMean": 10.0,
+      "tLow": 10,
       "tHigh": 10,
-      "asOf": "2026-10",
+      "asOf": "2026-11",
       "brokers": "Barclays, Morgan Stanley, BTIG, RBC Capital",
-      "note": "Thrive Holdings agreed on Oct 29, 2026 to buy ADT for $10.00 per share in cash, with closing expected in Q1 2027. Analysts have mostly moved to Hold, so the cash offer price matters more than the targets.",
+      "note": "Thrive Holdings is buying ADT for $10.00 cash per share, with closing expected in Q1 2027. All four recent ratings on TipRanks are Hold, and every published target equals the $10 deal price.",
       "sources": [
         {
           "name": "TipRanks",
@@ -510,10 +523,6 @@
         {
           "name": "StockAnalysis",
           "url": "https://stockanalysis.com/stocks/adt/forecast/"
-        },
-        {
-          "name": "Finviz",
-          "url": "https://finviz.com/news/411638/adt-to-be-acquired-by-thrive-holdings-in-153-billion-transaction"
         }
       ]
     },
@@ -815,23 +824,19 @@
       ]
     },
     "CDW": {
-      "checked": "2026-11-20",
+      "checked": "2026-12-26",
       "n": 7,
       "rating": "buy",
-      "tMean": 181.0,
-      "tLow": 148,
-      "tHigh": 195,
-      "asOf": "2026-11",
-      "brokers": "UBS $195, JPMorgan $195, Morgan Stanley $193, Evercore $185, Citi (Hold $170)",
-      "note": "TipRanks shows 5 Buy and 2 Hold after early-November results, averaging $181 over six targets. A MarketBeat headline puts the consensus target lower at $169.38 (Nov 17), and its Barclays raise on Nov 16 is not in the TipRanks figure.",
+      "tMean": 185.67,
+      "tLow": 164,
+      "tHigh": 205,
+      "asOf": "2026-12",
+      "brokers": "Morgan Stanley $205, UBS $195, JPMorgan $195, Evercore $185, Citi (Hold $170), Barclays (Hold $164), William Blair",
+      "note": "TipRanks shows 5 Buy and 2 Hold, with an average target of about $186. Morgan Stanley raised its target to $205 on Dec 7. The stock now trades slightly above the average target.",
       "sources": [
         {
           "name": "TipRanks",
           "url": "https://www.tipranks.com/stocks/cdw/forecast"
-        },
-        {
-          "name": "MarketBeat",
-          "url": "https://www.marketbeat.com/instant-alerts/consensus-cdw-corporation-nasdaq-cdw-stock-has-consensus-price-target-of-16938-according-to-brokerages-2026-11-17/"
         },
         {
           "name": "StockAnalysis",
@@ -1116,23 +1121,19 @@
       ]
     },
     "SLAB": {
-      "checked": "2026-12-05",
+      "checked": "2026-12-26",
       "n": 8,
       "rating": "hold",
       "tMean": 222.86,
       "tLow": 200,
       "tHigh": 231,
-      "asOf": "2026-08",
-      "brokers": "Stifel, RBC Capital, Susquehanna, J.P. Morgan, Morgan Stanley, Citi, Barclays",
-      "note": "Texas Instruments agreed to buy Silicon Labs in Feb 2026, and coverage moved to Hold with targets clustered at the $231 deal value. The stock is trading as a merger-arbitrage name.",
+      "asOf": "2026-11",
+      "brokers": "RBC, Stifel, Susquehanna, J.P. Morgan, Morgan Stanley, Citi, Barclays, KeyBanc",
+      "note": "Every listed analyst rates it Hold because of Texas Instruments' agreed $231 per share takeover. Most targets sit at the deal price, and the newest are RBC at $205 and Stifel at $231 in November. The mean is calculated from the 7 published targets, and no deal-closing news was found.",
       "sources": [
         {
           "name": "StockAnalysis",
-          "url": "https://stockanalysis.com/stocks/slab/forecast"
-        },
-        {
-          "name": "TipRanks",
-          "url": "https://www.tipranks.com/stocks/slab/forecast"
+          "url": "https://stockanalysis.com/stocks/slab/ratings/"
         },
         {
           "name": "Nasdaq (TI press release)",
@@ -1221,15 +1222,15 @@
       ]
     },
     "SAIL": {
-      "checked": "2026-11-20",
-      "n": 23,
-      "rating": "buy",
-      "tMean": 22.55,
-      "tLow": 17,
-      "tHigh": 30,
-      "asOf": "2026-11",
-      "brokers": "TD Cowen, Mizuho, RBC, BofA, Evercore ISI, Piper Sandler, Stephens, Cantor Fitzgerald",
-      "note": "17 analysts rate it Buy and 6 rate it Hold, but the average target is barely above the current price. StockAnalysis has a similar $21.96 average from 27 analysts.",
+      "checked": "2026-12-26",
+      "n": 24,
+      "rating": "strong_buy",
+      "tMean": 28.7,
+      "tLow": 21,
+      "tHigh": 33,
+      "asOf": "2026-12",
+      "brokers": "Wells Fargo, Cantor Fitzgerald, Goldman Sachs, Evercore ISI, Truist, Rosenblatt, Barclays, KeyBanc, BofA, Morgan Stanley",
+      "note": "TipRanks shows 18 Buys and 6 Holds; many brokers lifted targets sharply after early-December results, so the average now sits roughly at the share price.",
       "sources": [
         {
           "name": "TipRanks",
@@ -1242,23 +1243,19 @@
       ]
     },
     "SIRI": {
-      "checked": "2026-12-05",
-      "n": 8,
+      "checked": "2026-12-26",
+      "n": 9,
       "rating": "buy",
-      "tMean": 34.75,
+      "tMean": 35.11,
       "tLow": 27,
       "tHigh": 47,
       "asOf": "2026-12",
-      "brokers": "JPMorgan, Bank of America, Barrington, Goldman Sachs, Rosenblatt, Evercore ISI, Wells Fargo, Deutsche Bank",
-      "note": "Views are split: TipRanks shows Moderate Buy (4 Buy, 3 Hold, 1 Sell, BofA at Sell $27), while StockAnalysis' older 14-analyst S&P consensus was Hold. Goldman upgraded to Buy in November.",
+      "brokers": "Guggenheim, Rosenblatt, Wells Fargo, JPMorgan, StoneX, BofA, Barrington, Goldman Sachs, Evercore ISI",
+      "note": "TipRanks shows a Moderate Buy (5 Buy, 3 Hold, 1 Sell), with BofA the lone Sell at $27 and Rosenblatt the high at $47. Older Sells from Citi and Morgan Stanley fall outside the three-month window.",
       "sources": [
         {
           "name": "TipRanks",
-          "url": "https://www.tipranks.com/stocks/siri/forecast"
-        },
-        {
-          "name": "StockAnalysis",
-          "url": "https://stockanalysis.com/stocks/siri/forecast/"
+          "url": "https://www.tipranks.com/stocks/SIRI/forecast"
         }
       ]
     },
@@ -1280,30 +1277,26 @@
       ]
     },
     "LLYVK": {
-      "checked": "2026-11-27",
+      "checked": "2026-12-26",
       "n": 0,
       "rating": null,
       "tMean": null,
       "tLow": null,
       "tHigh": null,
       "asOf": null,
-      "note": "No current analyst ratings found for the new Liberty Live Holdings shares. The only broker view (Seaport, Aug 2023) is too old to count.",
+      "note": "No current analyst coverage found for the Liberty Live Series C shares. TipRanks and Zacks show no ratings, and StreetInsider lists only a Seaport Buy from Aug 2023, which is too old to count.",
       "sources": [
         {
           "name": "TipRanks",
           "url": "https://www.tipranks.com/stocks/llyvk/forecast"
         },
         {
-          "name": "MarketBeat",
-          "url": "https://www.marketbeat.com/stocks/NASDAQ/LLYVK/forecast"
+          "name": "StreetInsider",
+          "url": "https://www.streetinsider.com/rating_history.php?q=LLYVK"
         },
         {
-          "name": "StockAnalysis (LLYVA)",
-          "url": "https://stockanalysis.com/stocks/llyva/forecast/"
-        },
-        {
-          "name": "Chartmill",
-          "url": "https://chartmill.com/stock/quote/LLYVK/analyst-ratings"
+          "name": "Zacks",
+          "url": "https://www.zacks.com/stock/research/LLYVK/broker-recommendations"
         }
       ]
     },
@@ -1454,27 +1447,23 @@
       ]
     },
     "PTC": {
-      "checked": "2026-11-27",
-      "n": 17,
+      "checked": "2026-12-26",
+      "n": 14,
       "rating": "hold",
-      "tMean": 201.71,
-      "tLow": 170.0,
-      "tHigh": 205.0,
-      "asOf": "2026-10",
-      "brokers": "Mizuho, Citi, BMO, Oppenheimer, Deutsche Bank",
-      "note": "In early Oct 2026 Schneider Electric agreed to buy PTC for $205 cash per share. Brokers then moved to Hold with $205 targets. StockAnalysis also shows Hold with an average of $201.",
+      "tMean": 205.0,
+      "tLow": 205,
+      "tHigh": 205,
+      "asOf": "2026-11",
+      "brokers": "Wolfe, KeyBanc, BMO, Oppenheimer, Deutsche Bank, Citi",
+      "note": "Schneider Electric is buying PTC for $205 cash per share (announced Oct 2026). All 14 recent ratings on TipRanks are Hold, and every published target equals the deal price.",
       "sources": [
         {
-          "name": "MarketScreener",
-          "url": "https://ca.marketscreener.com/quote/stock/PTC-INC-12445262/consensus/"
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/PTC/forecast"
         },
         {
-          "name": "StockAnalysis",
-          "url": "https://stockanalysis.com/stocks/ptc/forecast/"
-        },
-        {
-          "name": "FourWeekMBA (deal)",
-          "url": "https://fourweekmba.com/ai-schneider-electric-ptc-22-6b-all-cash-205-per-share-financin/"
+          "name": "FMP (deal)",
+          "url": "https://site.financialmodelingprep.com/market-news/schneider-electric-acquisition-ptc-205-per-share"
         }
       ]
     },
@@ -1567,27 +1556,23 @@
       ]
     },
     "RELX": {
-      "checked": "2026-11-27",
+      "checked": "2026-12-26",
       "n": 3,
       "rating": "buy",
-      "tMean": 45.9,
+      "tMean": 47.57,
       "tLow": 31,
       "tHigh": 57,
-      "asOf": "2026-11",
-      "brokers": "Erste Group, BofA Securities, BNP Paribas Exane",
-      "note": "Only a few analysts publish USD targets for the ADR (2 Buy, 1 Sell). Wider London-line coverage is in pence and was not converted.",
+      "asOf": "2026-12",
+      "brokers": "BofA Securities, Erste Group, BNP Paribas Exane, Citi",
+      "note": "Few analysts publish USD views on the ADR. Investing.com's small consensus is Buy (BNP Paribas Exane at Sell, $31); TipRanks shows BofA Buy at $54.70 (Dec 16) and a Citi downgrade to Hold in October.",
       "sources": [
         {
           "name": "Investing.com",
           "url": "https://uk.investing.com/equities/reed-elsevier-plc-consensus-estimates"
         },
         {
-          "name": "Trendlyne US",
-          "url": "https://us.trendlyne.com/us/equity/consensus-estimates/1404670/RELX/relx-plc-adr/"
-        },
-        {
-          "name": "Nasdaq (no data)",
-          "url": "https://www.nasdaq.com/market-activity/stocks/RELX/analyst-research"
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/relx/forecast"
         }
       ]
     },
@@ -1981,19 +1966,19 @@
       ]
     },
     "AER": {
-      "checked": "2026-12-05",
+      "checked": "2026-12-26",
       "n": 9,
       "rating": "strong_buy",
       "tMean": 184.88,
       "tLow": 175,
       "tHigh": 200,
       "asOf": "2026-11",
-      "brokers": "Bank of America, Barclays, Citi, TD Cowen, Morgan Stanley, J.P. Morgan",
-      "note": "TipRanks shows 8 Buy and 1 Hold (Morgan Stanley), with targets raised after the late-October results. StockAnalysis (10 analysts) also shows Strong Buy, with a $186.60 average.",
+      "brokers": "Bank of America, Barclays, Citi, TD Cowen, Morgan Stanley, J.P. Morgan, Truist, Goldman Sachs, Susquehanna",
+      "note": "Eight Buys and one Hold (Morgan Stanley), with no new calls since mid-November. StockAnalysis, using 10 analysts, also has Strong Buy and a $186.60 average.",
       "sources": [
         {
           "name": "TipRanks",
-          "url": "https://www.tipranks.com/stocks/AER/forecast"
+          "url": "https://www.tipranks.com/stocks/aer/forecast"
         },
         {
           "name": "StockAnalysis",
@@ -2145,44 +2130,48 @@
       ]
     },
     "PG": {
-      "checked": "2026-12-05",
-      "n": 26,
+      "checked": "2026-12-26",
+      "n": 23,
       "rating": "buy",
-      "tMean": 173.86,
-      "tLow": null,
-      "tHigh": null,
-      "asOf": "2026-11",
-      "brokers": "TD Cowen, JPMorgan, Citigroup, Bank of America, Morgan Stanley",
-      "note": "MarketBeat counts 17 Buy and 9 Hold for a Moderate Buy, with the stock now trading at the ~$174 average after a strong rally. TD Cowen upgraded to Buy with a $193 target on Nov 30.",
+      "tMean": 181.39,
+      "tLow": 151,
+      "tHigh": 205,
+      "asOf": "2026-12",
+      "brokers": "Citi, Piper Sandler, TD Cowen, Morgan Stanley",
+      "note": "Investing.com's three-month poll has 16 Buy, 8 Hold and 1 Sell. December brought a Piper Sandler upgrade to Overweight ($194) and a Citi target hike to $205.",
       "sources": [
         {
-          "name": "MarketBeat",
-          "url": "https://www.marketbeat.com/instant-alerts/price-procter-gamble-nyse-pg-reaches-new-52-week-high-heres-what-happened-2026-12-03/"
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/procter-gamble-consensus-estimates"
         },
         {
-          "name": "Finviz",
-          "url": "https://finviz.com/news/427870/procter-gamble-shares-rise-after-td-cowen-upgrades-stock-to-buy-and-raises-price-target-to-193"
+          "name": "MarketScreener",
+          "url": "https://www.marketscreener.com/quote/stock/PROCTER-GAMBLE-5256/consensus/"
         }
       ]
     },
     "PSA": {
-      "checked": "2026-12-05",
-      "n": 13,
+      "checked": "2026-12-26",
+      "n": 22,
       "rating": "hold",
-      "tMean": 335.08,
-      "tLow": 303,
-      "tHigh": 365,
-      "asOf": "2026-11",
-      "brokers": "Barclays, Truist, UBS, BofA, Argus, RBC, Morgan Stanley, Scotiabank, Evercore ISI, JPMorgan",
-      "note": "Coverage is mostly Hold (2 Buy, 11 Hold on TipRanks) and the average target sits roughly at the current price. StockAnalysis (22 analysts, Oct) also shows a Hold consensus.",
+      "tMean": 348.83,
+      "tLow": 285,
+      "tHigh": 389,
+      "asOf": "2026-12",
+      "brokers": "Jefferies (Buy $380), JPMorgan, RBC, BMO, Scotiabank, Barclays, Truist (Buy), UBS, BofA, Morgan Stanley, Evercore ISI",
+      "note": "StockAnalysis (Dec 12) shows a Hold consensus from 22 analysts (16 Hold) averaging about $349, after several mid-December target raises. TipRanks also shows Hold. MarketScreener's mean label is Outperform with a similar ~$350 average.",
       "sources": [
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/psa/forecast/"
+        },
         {
           "name": "TipRanks",
           "url": "https://www.tipranks.com/stocks/PSA/forecast"
         },
         {
-          "name": "StockAnalysis",
-          "url": "https://stockanalysis.com/stocks/psa/forecast/"
+          "name": "MarketScreener",
+          "url": "https://www.marketscreener.com/quote/stock/PUBLIC-STORAGE-37412337/consensus/"
         }
       ]
     },
@@ -2385,36 +2374,44 @@
       ]
     },
     "GEN": {
-      "checked": "2026-12-05",
-      "n": 8,
+      "checked": "2026-12-26",
+      "n": 9,
       "rating": "buy",
-      "tMean": 33.5,
+      "tMean": 34.89,
       "tLow": 27,
       "tHigh": 46,
-      "asOf": "2026-11",
-      "brokers": "Argus, Wells Fargo, Barclays, Morgan Stanley, B. Riley, RBC Capital, UBS, Jefferies",
-      "note": "TipRanks shows a Moderate Buy, but Holds outnumber Buys five to three, so the view is closer to neutral. The mean target is only modestly above the price.",
+      "asOf": "2026-12",
+      "brokers": "Wells Fargo, Jefferies, Argus, Barclays, Morgan Stanley, B. Riley, Evercore ISI, RBC Capital, UBS",
+      "note": "TipRanks calls it a Moderate Buy, but Holds edge Buys five to four, so the stance is close to neutral. Jefferies and Wells Fargo raised targets in December while staying at Hold.",
       "sources": [
         {
           "name": "TipRanks",
           "url": "https://www.tipranks.com/stocks/GEN/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/gen/forecast/"
         }
       ]
     },
     "MICC": {
-      "checked": "2026-12-05",
-      "n": 7,
+      "checked": "2026-12-26",
+      "n": 10,
       "rating": "hold",
-      "tMean": 18.17,
-      "tLow": 15.74,
-      "tHigh": 19.9,
-      "asOf": "2026-11",
-      "brokers": "Berenberg, Jefferies, Bank of America, Citi, Deutsche Bank, Morgan Stanley, J.P. Morgan",
-      "note": "Six Holds and one Buy (Morgan Stanley). Most brokers publish EUR targets; TipRanks shows them converted to USD, and the mean sits below the current price.",
+      "tMean": 18.73,
+      "tLow": 16.81,
+      "tHigh": 21.02,
+      "asOf": "2026-12",
+      "brokers": "Deutsche Bank, J.P. Morgan, Jefferies, Morgan Stanley, Goldman Sachs",
+      "note": "TipRanks (Amsterdam line) shows 1 Buy, 8 Hold and 1 Sell with a EUR 17.50 average; converted here at about 1.07 USD per EUR, so the mean sits below the US price. Morgan Stanley cut to Hold in November.",
       "sources": [
         {
-          "name": "TipRanks",
-          "url": "https://www.tipranks.com/stocks/micc/forecast"
+          "name": "TipRanks (AMS)",
+          "url": "https://www.tipranks.com/stocks/nl:micc/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/micc/forecast/"
         }
       ]
     },
@@ -2478,32 +2475,32 @@
       ]
     },
     "RSG": {
-      "checked": "2026-12-05",
-      "n": 17,
+      "checked": "2026-12-26",
+      "n": 21,
       "rating": "buy",
-      "tMean": 259.0,
-      "tLow": 228,
+      "tMean": 260.95,
+      "tLow": 230,
       "tHigh": 295,
-      "asOf": "2026-11",
-      "brokers": "Bernstein, Argus, J.P. Morgan, Barclays, Wells Fargo, Citi, Bank of America, RBC, Morgan Stanley, Raymond James",
-      "note": "11 Buys and 6 Holds (Moderate Buy). Several targets rose after Q3, and J.P. Morgan and Argus upgraded in November.",
+      "asOf": "2026-12",
+      "brokers": "UBS, Barclays, J.P. Morgan, Jefferies, Wells Fargo, Morgan Stanley, Stifel, Rothschild Redburn, Bernstein, Argus",
+      "note": "Fourteen Buys and seven Holds. Barclays upgraded to Buy in December, and several firms, including UBS, Jefferies and Stifel, raised targets.",
       "sources": [
         {
           "name": "TipRanks",
-          "url": "https://www.tipranks.com/stocks/RSG/forecast"
+          "url": "https://www.tipranks.com/stocks/rsg/forecast"
         }
       ]
     },
     "RAL": {
-      "checked": "2026-12-05",
+      "checked": "2026-12-26",
       "n": 9,
       "rating": "buy",
-      "tMean": 83.71,
+      "tMean": 85.14,
       "tLow": 73,
       "tHigh": 90,
-      "asOf": "2026-11",
-      "brokers": "Bank of America, Citi, Evercore ISI, BMO, RBC Capital, Morgan Stanley, Seaport, Truist",
-      "note": "Six Buys, two Holds, and one Sell (BofA); TipRanks calls it Moderate Buy. Citi and Evercore raised targets after Q3.",
+      "asOf": "2026-12",
+      "brokers": "Oppenheimer, BMO, BofA, Citi, Evercore ISI, RBC Capital, Morgan Stanley",
+      "note": "Six Buys, two Holds and one Sell (BofA) give a TipRanks Moderate Buy. Oppenheimer raised its target to $90 in December.",
       "sources": [
         {
           "name": "TipRanks",
@@ -2512,19 +2509,19 @@
       ]
     },
     "TPC": {
-      "checked": "2026-12-05",
+      "checked": "2026-12-26",
       "n": 4,
       "rating": "strong_buy",
-      "tMean": 116.25,
-      "tLow": 105,
+      "tMean": 118,
+      "tLow": 107,
       "tHigh": 125,
       "asOf": "2026-11",
       "brokers": "UBS, B. Riley",
-      "note": "S&P Global lists four analysts, all Strong Buy, but its consensus was last updated in Aug 2026. UBS has since raised its target to $107 (Nov), and TipRanks currently counts only that one view.",
+      "note": "Investing.com counts four analysts, all Buy, with UBS's $107 target (Nov 5) the newest entry. TipRanks only counts UBS in its three-month window; StockAnalysis could not be read this time.",
       "sources": [
         {
-          "name": "StockAnalysis",
-          "url": "https://stockanalysis.com/stocks/tpc/forecast/"
+          "name": "Investing.com",
+          "url": "https://www.investing.com/equities/tutor-perini-corp"
         },
         {
           "name": "TipRanks",
@@ -2673,19 +2670,19 @@
       ]
     },
     "PTGX": {
-      "checked": "2026-12-05",
-      "n": 14,
+      "checked": "2026-12-26",
+      "n": 10,
       "rating": "strong_buy",
-      "tMean": 178.21,
-      "tLow": 149,
-      "tHigh": 225,
-      "asOf": "2026-10",
-      "brokers": "Citi, Barclays, Leerink Partners, UBS, Goldman Sachs",
-      "note": "S&P Global consensus is Strong Buy. Every recent action listed was a Buy, including a new Buy from UBS in October.",
+      "tMean": 181.5,
+      "tLow": 151,
+      "tHigh": 221,
+      "asOf": "2026-12",
+      "brokers": "Truist, Leerink Partners, Wedbush, H.C. Wainwright, UBS, J.P. Morgan, BMO Capital, Barclays, TD Cowen, Citi",
+      "note": "All ten recent ratings are Buys. Truist raised its target to $184 in mid-December.",
       "sources": [
         {
-          "name": "StockAnalysis",
-          "url": "https://stockanalysis.com/stocks/ptgx/forecast/"
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/PTGX/forecast"
         }
       ]
     },
@@ -2967,6 +2964,668 @@
         {
           "name": "StockAnalysis",
           "url": "https://stockanalysis.com/stocks/insw/forecast/"
+        }
+      ]
+    },
+    "CACI": {
+      "checked": "2026-12-26",
+      "n": 13,
+      "rating": "strong_buy",
+      "tMean": 761.2,
+      "tLow": 689,
+      "tHigh": 925,
+      "asOf": "2026-12",
+      "brokers": "BofA, Wells Fargo, William Blair, JPMorgan, Jefferies, Stifel, UBS, Goldman Sachs, Cantor Fitzgerald, Macquarie, Citi, BNP Paribas Exane, TD Cowen",
+      "note": "TipRanks shows 11 Buy, 1 Hold (Citi) and 1 Sell (BNP Paribas Exane) over the last three months, with BofA reiterating Buy on Dec 22. The stock has rallied hard since October, so the average target is only modestly above the price.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/caci/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/caci/forecast/"
+        }
+      ]
+    },
+    "BRK-B": {
+      "checked": "2026-12-26",
+      "n": 4,
+      "rating": "hold",
+      "tMean": 564.67,
+      "tLow": 510,
+      "tHigh": 628,
+      "asOf": "2026-11",
+      "brokers": "UBS, Argus, DBS",
+      "note": "Thin coverage: S&P Global's four-analyst consensus (via StockAnalysis) is Hold with 1 Strong Buy, 2 Hold and 1 Sell. Argus cut to Hold in November while UBS keeps Buy at $628; the average target sits below the current price.",
+      "sources": [
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/brk.b/forecast/"
+        },
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/brk.b/forecast"
+        }
+      ]
+    },
+    "EXPD": {
+      "checked": "2026-12-26",
+      "n": 15,
+      "rating": "hold",
+      "tMean": 205.86,
+      "tLow": 115,
+      "tHigh": 252,
+      "asOf": "2026-12",
+      "brokers": "JPMorgan, Stifel, UBS, TD Cowen, Susquehanna, BofA, Morgan Stanley, Barclays, Goldman Sachs, Baird, Truist",
+      "note": "TipRanks shows a Hold consensus (3 Buy, 9 Hold, 3 Sell) with the average target roughly at the share price. Morgan Stanley's $115 Sell is a far outlier on the low side.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/EXPD/forecast"
+        }
+      ]
+    },
+    "GIB": {
+      "checked": "2026-12-26",
+      "n": 9,
+      "rating": "buy",
+      "tMean": 87.32,
+      "tLow": 77.09,
+      "tHigh": 101.62,
+      "asOf": "2026-11",
+      "brokers": "UBS, CIBC, Stifel, TD Cowen, BMO, Desjardins, Scotiabank, National Bank, RBC",
+      "note": "TipRanks has a Moderate Buy from 9 mostly Canadian brokers (4 Buy, 5 Hold), all updated after November results. The USD targets appear to be converted from C$ figures; StockAnalysis' older S&P consensus (15 analysts, $83 avg) also reads Buy.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/gib/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/gib/forecast/"
+        }
+      ]
+    },
+    "PLTR": {
+      "checked": "2026-12-26",
+      "n": 26,
+      "rating": "buy",
+      "tMean": 228.43,
+      "tLow": 80,
+      "tHigh": 274,
+      "asOf": "2026-12",
+      "brokers": "Mizuho, William Blair, Stifel, Bernstein, Citi, Goldman Sachs, BofA, Jefferies",
+      "note": "TipRanks counts 19 Buy, 5 Hold and 2 Sell for a Moderate Buy. Targets span a very wide range, from Jefferies' $80 to Bernstein's $274; Mizuho trimmed to $230 in mid-December.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/pltr/forecast"
+        },
+        {
+          "name": "aktiencheck.de",
+          "url": "https://aktiencheck.de/en/artikel/palantir-aktie-prognose-konsens-kursziel-224-dollar-spanne-80-bis-274-21-12-2026"
+        }
+      ]
+    },
+    "SHOP": {
+      "checked": "2026-12-26",
+      "n": 34,
+      "rating": "strong_buy",
+      "tMean": 181.42,
+      "tLow": 145,
+      "tHigh": 220,
+      "asOf": "2026-12",
+      "brokers": "Piper Sandler, Mizuho, Evercore ISI, Barclays, BofA, RBC, TD Cowen, ATB Cormark",
+      "note": "TipRanks rates Shopify a Strong Buy with 28 Buy and 6 Hold and no Sells. Mizuho and Piper Sandler raised targets in mid-December, but the average target is now only about level with the price.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/shop/forecast"
+        }
+      ]
+    },
+    "RYTM": {
+      "checked": "2026-12-26",
+      "n": 16,
+      "rating": "hold",
+      "tMean": 135.71,
+      "tLow": 128,
+      "tHigh": 150,
+      "asOf": "2026-12",
+      "brokers": "RBC, H.C. Wainwright, Wells Fargo, Leerink, Jefferies, Deutsche Bank, Canaccord, Citi, Needham, Guggenheim, BofA (Buy $150), TD Cowen (Buy $150)",
+      "note": "AstraZeneca agreed on Dec 15, 2026 to buy Rhythm for $128 cash plus a CVR worth up to $14, closing expected in 1H 2027. Most brokers then cut to Hold and moved their targets to around $128 (TipRanks: 4 Buy, 12 Hold).",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/RYTM/forecast"
+        },
+        {
+          "name": "GEN (deal)",
+          "url": "https://www.genengnews.com/topics/drug-discovery/astrazeneca-adds-rare-obesity-franchise-with-up-to-11-2b-deal-to-acquire-rhythm-pharmaceuticals/"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/rytm/forecast/"
+        }
+      ]
+    },
+    "FOXA": {
+      "checked": "2026-12-26",
+      "n": 10,
+      "rating": "strong_buy",
+      "tMean": 80.3,
+      "tLow": 60,
+      "tHigh": 95,
+      "asOf": "2026-11",
+      "brokers": "Citi, Barclays (Hold), Morgan Stanley, JPMorgan, TD Cowen (Hold), Deutsche Bank, Wells Fargo, BofA",
+      "note": "TipRanks rates FOXA Strong Buy on 8 Buy and 2 Hold, averaging about $80. StockAnalysis (19 analysts, Oct) shows a similar ~$80 average but labels the consensus Buy.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/foxa/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/foxa/forecast/"
+        }
+      ]
+    },
+    "GKOS": {
+      "checked": "2026-12-26",
+      "n": 13,
+      "rating": "strong_buy",
+      "tMean": 284.17,
+      "tLow": 240,
+      "tHigh": 322,
+      "asOf": "2026-12",
+      "brokers": "Stifel, Mizuho, BTIG, Jefferies, H.C. Wainwright, JPMorgan, Truist, Wells Fargo, Citi, William Blair, UBS (Hold)",
+      "note": "TipRanks shows 12 Buy and 1 Hold, and most brokers raised their targets sharply in mid-December. The average of about $284 is only slightly above the current price.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/gkos/forecast"
+        }
+      ]
+    },
+    "RGEN": {
+      "checked": "2026-12-26",
+      "n": 12,
+      "rating": "strong_buy",
+      "tMean": 206.7,
+      "tLow": 180,
+      "tHigh": 235,
+      "asOf": "2026-12",
+      "brokers": "Barclays, Wells Fargo, William Blair, Craig-Hallum, Jefferies, Stifel, RBC, JPMorgan, Canaccord (Hold), UBS, KeyBanc, TD Cowen",
+      "note": "TipRanks shows 11 Buy and 1 Hold, with an average target of about $207, roughly 13% above the price. Wells Fargo started coverage at Buy in December, and Barclays cut its target to $200.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/rgen/forecast"
+        }
+      ]
+    },
+    "EXR": {
+      "checked": "2026-12-26",
+      "n": 16,
+      "rating": "buy",
+      "tMean": 169.81,
+      "tLow": 152,
+      "tHigh": 185,
+      "asOf": "2026-12",
+      "brokers": "Mizuho, UBS, Morgan Stanley (Hold), JPMorgan (Hold), Jefferies, RBC (Hold), BMO, Scotiabank (Hold)",
+      "note": "TipRanks shows a Moderate Buy from 16 analysts (9 Buy, 7 Hold), with an average of about $170. Many targets were updated in December.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/exr/forecast"
+        }
+      ]
+    },
+    "GD": {
+      "checked": "2026-12-26",
+      "n": 16,
+      "rating": "buy",
+      "tMean": 405.08,
+      "tLow": 309,
+      "tHigh": 455,
+      "asOf": "2026-12",
+      "brokers": "Morgan Stanley (Sell $400), Argus, Wells Fargo, Mizuho (Hold), Susquehanna, Bernstein (Hold)",
+      "note": "TipRanks shows a Moderate Buy from 16 analysts (7 Buy, 7 Hold, 2 Sell), with an average target of about $405. Morgan Stanley downgraded to Sell on Dec 17.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/GD/forecast"
+        }
+      ]
+    },
+    "S": {
+      "checked": "2026-12-26",
+      "n": 27,
+      "rating": "buy",
+      "tMean": 32.16,
+      "tLow": 24,
+      "tHigh": 40,
+      "asOf": "2026-12",
+      "brokers": "Wells Fargo, Canaccord Genuity, Barclays, Jefferies, J.P. Morgan, Bank of America, Citi, Rosenblatt, TD Cowen, Needham, Piper Sandler",
+      "note": "There are 16 Buys and 11 Holds, and many targets went up after the strong early-December results. Even so, the stock has run past the average target, which sits a little below the current price.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/S/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/s/ratings/"
+        }
+      ]
+    },
+    "FWONA": {
+      "checked": "2026-12-26",
+      "n": 6,
+      "rating": "strong_buy",
+      "tMean": 118.33,
+      "tLow": 113,
+      "tHigh": 124,
+      "asOf": "2026-12",
+      "brokers": "Citi, Seaport Global, TD Cowen, Guggenheim, StoneX",
+      "note": "S&P Global consensus (via StockAnalysis) has five Strong Buys and one Hold. Citi moved to Hold in December but raised its target to $118, and all targets sit above the current price.",
+      "sources": [
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/fwona/forecast/"
+        }
+      ]
+    },
+    "GM": {
+      "checked": "2026-12-26",
+      "n": 17,
+      "rating": "strong_buy",
+      "tMean": 109.07,
+      "tLow": 96,
+      "tHigh": 132,
+      "asOf": "2026-12",
+      "brokers": "Morgan Stanley, HSBC, J.P. Morgan, TD Cowen, Barclays, Seaport Global, UBS, RBC Capital",
+      "note": "Sixteen Buys and one Hold over the last three months. HSBC upgraded to Buy in mid-December with a $105 target, and Seaport started coverage at Buy in November.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/gm/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/gm/forecast"
+        }
+      ]
+    },
+    "MAIN": {
+      "checked": "2026-12-26",
+      "n": 4,
+      "rating": "buy",
+      "tMean": 59.5,
+      "tLow": 57,
+      "tHigh": 64,
+      "asOf": "2026-12",
+      "brokers": "Wells Fargo, RBC Capital, UBS, Truist",
+      "note": "Coverage is thin, with two Buys and two Holds (TipRanks Moderate Buy). The average target is about equal to the current price, so it implies little upside.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/MAIN/forecast"
+        }
+      ]
+    },
+    "FRO": {
+      "checked": "2026-12-26",
+      "n": 3,
+      "rating": "buy",
+      "tMean": 58.07,
+      "tLow": 51.2,
+      "tHigh": 70,
+      "asOf": "2026-12",
+      "brokers": "BTIG, Pareto, Evercore ISI",
+      "note": "Only three current calls: BTIG and Pareto at Buy and Evercore at Hold. Earlier 2026 Sell ratings from Danske Bank and Kepler had much lower targets and fall outside TipRanks' three-month window.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/FRO/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/fro/forecast/"
+        }
+      ]
+    },
+    "RACE": {
+      "checked": "2026-12-26",
+      "n": 12,
+      "rating": "buy",
+      "tMean": 455.01,
+      "tLow": 400.71,
+      "tHigh": 501.35,
+      "asOf": "2026-12",
+      "brokers": "Bank of America, Citi, UBS, J.P. Morgan, DBS",
+      "note": "S&P Global consensus via StockAnalysis has 11 positive ratings and one Hold (Citi, which cut its target in late November). The USD targets appear to be converted from euro targets on the Milan line.",
+      "sources": [
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/race/forecast/"
+        }
+      ]
+    },
+    "RTX": {
+      "checked": "2026-12-26",
+      "n": 14,
+      "rating": "buy",
+      "tMean": 230.08,
+      "tLow": 205,
+      "tHigh": 245,
+      "asOf": "2026-12",
+      "brokers": "RBC Capital, Wells Fargo, Bernstein, Mizuho, Susquehanna, Bank of America, Argus, J.P. Morgan, Barclays, Morgan Stanley, UBS, Citi, Deutsche Bank, TD Cowen",
+      "note": "Nine Buys and five Holds (Moderate Buy). Deutsche Bank downgraded to Hold in October, and the newest call is RBC's Buy at $235 in December.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/RTX/forecast"
+        }
+      ]
+    },
+    "BR": {
+      "checked": "2026-12-26",
+      "n": 7,
+      "rating": "buy",
+      "tMean": 216.43,
+      "tLow": 181,
+      "tHigh": 256,
+      "asOf": "2026-12",
+      "brokers": "Needham, RBC Capital, BofA, D.A. Davidson, Wedbush, Morgan Stanley, J.P. Morgan",
+      "note": "Four Buys and three Holds in the last three months (TipRanks Moderate Buy). StockAnalysis's older S&P poll of 9 analysts gives a similar $213 average.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/br/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/br/forecast/"
+        }
+      ]
+    },
+    "EMR": {
+      "checked": "2026-12-26",
+      "n": 16,
+      "rating": "buy",
+      "tMean": 187.92,
+      "tLow": 160,
+      "tHigh": 205,
+      "asOf": "2026-12",
+      "brokers": "BofA, BMO, TD Cowen, UBS, Morgan Stanley, Bernstein, D.A. Davidson, Mizuho, KeyBanc, Wells Fargo",
+      "note": "11 Buys, 4 Holds and 1 Sell (Morgan Stanley) on TipRanks, which rates it Moderate Buy. The wider S&P poll on StockAnalysis (30 analysts) also says Buy.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/EMR/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/emr/forecast/"
+        }
+      ]
+    },
+    "FWONK": {
+      "checked": "2026-12-26",
+      "n": 17,
+      "rating": "strong_buy",
+      "tMean": 124.47,
+      "tLow": 113,
+      "tHigh": 140,
+      "asOf": "2026-12",
+      "brokers": "Morgan Stanley, Citi, Seaport Global, J.P. Morgan, TD Cowen",
+      "note": "S&P data on StockAnalysis shows 12 Strong Buy, 3 Buy and 2 Hold. Morgan Stanley raised its target to $140 in December while Citi cut to Hold.",
+      "sources": [
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/fwonk/forecast/"
+        }
+      ]
+    },
+    "RVTY": {
+      "checked": "2026-12-26",
+      "n": 15,
+      "rating": "buy",
+      "tMean": 174.92,
+      "tLow": 140,
+      "tHigh": 200,
+      "asOf": "2026-12",
+      "brokers": "Wells Fargo, Bernstein, KeyBanc, Barclays, BofA, J.P. Morgan, Leerink, Stifel, William Blair, RBC Capital",
+      "note": "TipRanks labels it Moderate Buy, but 9 of the 15 recent ratings are actually Hold against 6 Buy, so it is a borderline call. StockAnalysis's October S&P poll is similarly Hold-heavy.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/rvty/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/rvty/forecast"
+        }
+      ]
+    },
+    "GRMN": {
+      "checked": "2026-12-26",
+      "n": 6,
+      "rating": "hold",
+      "tMean": 292.2,
+      "tLow": 230,
+      "tHigh": 335,
+      "asOf": "2026-12",
+      "brokers": "Morgan Stanley, BofA, KeyBanc, Barclays, J.P. Morgan, Arete",
+      "note": "Four Holds, one Buy (Arete) and one Sell (BofA) over the past three months; the average target is only slightly above the price.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/grmn/forecast"
+        }
+      ]
+    },
+    "RBRK": {
+      "checked": "2026-12-26",
+      "n": 24,
+      "rating": "strong_buy",
+      "tMean": 126.55,
+      "tLow": 110,
+      "tHigh": 150,
+      "asOf": "2026-12",
+      "brokers": "Morgan Stanley, Deutsche Bank, Jefferies, Cantor Fitzgerald, CIBC, KeyBanc, Wells Fargo, Citi",
+      "note": "23 of 24 recent analysts rate it Buy (CIBC cut to Hold), yet the shares have run past the $126.55 average target.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/rbrk/forecast"
+        }
+      ]
+    },
+    "SBRA": {
+      "checked": "2026-12-26",
+      "n": 15,
+      "rating": "buy",
+      "tMean": 22.08,
+      "tLow": null,
+      "tHigh": null,
+      "asOf": "2026-12",
+      "brokers": "Barclays, Wells Fargo, Mizuho, UBS, BofA, Scotiabank, Huntington, Baird, Raymond James",
+      "note": "MarketBeat's Moderate Buy splits 1 Strong Buy, 7 Buy and 7 Hold, and Barclays lifted its target to $23 in early December. TipRanks' 3-month view of 7 analysts averages $22.29 with a $20 to $25 range. The price is now slightly above the consensus target.",
+      "sources": [
+        {
+          "name": "DefenseWorld (MarketBeat data)",
+          "url": "https://defenseworld.net/2026/12/02/sabra-healthcare-reit-nasdaqsbra-stock-price-target-raised-at-barclays.html"
+        },
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/sbra/forecast"
+        }
+      ]
+    },
+    "BRK-A": {
+      "checked": "2026-12-26",
+      "n": 4,
+      "rating": "hold",
+      "tMean": 826601,
+      "tLow": 765000,
+      "tHigh": 942405,
+      "asOf": "2026-11",
+      "brokers": "KBW, UBS",
+      "note": "Few analysts cover the Class A shares. StockAnalysis gives a Hold consensus from 4 analysts. KBW rates it Sell at $765,000 and UBS rates it Buy at about $942,000, and the average sits below the current price.",
+      "sources": [
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/brk.a/forecast/"
+        },
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/brk.a/forecast"
+        }
+      ]
+    },
+    "EW": {
+      "checked": "2026-12-26",
+      "n": 25,
+      "rating": "strong_buy",
+      "tMean": 121.41,
+      "tLow": 112,
+      "tHigh": 127,
+      "asOf": "2026-12",
+      "brokers": "Mizuho, TD Cowen, Morgan Stanley, RBC, UBS, Canaccord, Citi, Bernstein",
+      "note": "TipRanks shows 23 Buy and 2 Hold, with a wave of target increases in December including Mizuho at $125 and Canaccord at $127. StockAnalysis's older October snapshot averaged about $101.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/ew/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/ew/forecast/"
+        }
+      ]
+    },
+    "GH": {
+      "checked": "2026-12-26",
+      "n": 16,
+      "rating": "strong_buy",
+      "tMean": 201.07,
+      "tLow": 180,
+      "tHigh": 220,
+      "asOf": "2026-12",
+      "brokers": "BofA, J.P. Morgan, BTIG, Canaccord, Roth MKM, Morgan Stanley, Bernstein",
+      "note": "All 16 analysts TipRanks counts over the past 3 months rate it Buy, and the latest is BofA at $200 in mid-December. StockAnalysis has a wider pool of 26 that averages about $202.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/gh/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/gh/forecast/"
+        }
+      ]
+    },
+    "GWW": {
+      "checked": "2026-12-26",
+      "n": 13,
+      "rating": "hold",
+      "tMean": 1481.5,
+      "tLow": 1355,
+      "tHigh": 1645,
+      "asOf": "2026-12",
+      "brokers": "Jefferies, Baird, Morgan Stanley, Barclays, Bernstein, Oppenheimer, D.A. Davidson, Stephens",
+      "note": "TipRanks shows 3 Buy, 8 Hold and 2 Sell, and Jefferies upgraded to Buy in early December. The average target is only a little above the current price.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/gww/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/gww/forecast/"
+        }
+      ]
+    },
+    "MTCH": {
+      "checked": "2026-12-26",
+      "n": 14,
+      "rating": "buy",
+      "tMean": 46.0,
+      "tLow": 38,
+      "tHigh": 52,
+      "asOf": "2026-12",
+      "brokers": "UBS, Evercore ISI, J.P. Morgan, Citi, Barclays, Morgan Stanley, Wells Fargo, TD Cowen, Deutsche Bank, Susquehanna, RBC",
+      "note": "TipRanks rates it Moderate Buy on 6 Buy and 8 Hold, and UBS reiterated Hold at $43 on Dec 3. Many targets were raised after the early-November results.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/mtch/forecast"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/mtch/forecast/"
+        }
+      ]
+    },
+    "REGN": {
+      "checked": "2026-12-26",
+      "n": 24,
+      "rating": "buy",
+      "tMean": 1012.13,
+      "tLow": 770,
+      "tHigh": 1290,
+      "asOf": "2026-12",
+      "brokers": "Canaccord, Truist, BofA, Morgan Stanley, BMO, Wells Fargo, HSBC, Jefferies, Citi, Barclays",
+      "note": "TipRanks rates it Moderate Buy on 16 Buy and 8 Hold, and several firms raised targets in December. The average is still slightly below the current price because older, lower targets pull it down.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/REGN/forecast"
+        }
+      ]
+    },
+    "SBUX": {
+      "checked": "2026-12-26",
+      "n": 19,
+      "rating": "buy",
+      "tMean": 116.41,
+      "tLow": 103,
+      "tHigh": 141,
+      "asOf": "2026-12",
+      "brokers": "Wells Fargo, RBC, D.A. Davidson, Bernstein, Tigress Financial",
+      "note": "TipRanks rates it Moderate Buy on 12 Buy and 7 Hold, and the latest call is Wells Fargo at Buy with a $120 target in mid-December.",
+      "sources": [
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/sbux/forecast"
+        }
+      ]
+    },
+    "HMC": {
+      "checked": "2026-12-26",
+      "n": 3,
+      "rating": "hold",
+      "tMean": 34,
+      "tLow": null,
+      "tHigh": null,
+      "asOf": "2026-10",
+      "brokers": "Exane BNP Paribas",
+      "note": "The US ADR has very little USD coverage. Trendlyne shows 3 analysts at about $34 (Oct 2026), and TipRanks lists one Hold from Exane BNP Paribas at $34 (Sep 2026). Most Honda coverage is on the Tokyo listing in yen. TradingView shows an unlabeled figure that was not used.",
+      "sources": [
+        {
+          "name": "Trendlyne",
+          "url": "https://us.trendlyne.com/us/equity/consensus-estimates/1403855/HMC/honda-motor-adr"
+        },
+        {
+          "name": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/HMC/forecast"
+        },
+        {
+          "name": "TradingView",
+          "url": "https://in.tradingview.com/symbols/NYSE-HMC/forecast"
         }
       ]
     }
